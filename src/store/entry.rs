@@ -14,7 +14,9 @@ pub enum EntryKind {
 
 #[derive(Default, Debug)]
 pub struct ListAttr {
+    /// `min-elements` (RFC 7950 §7.7.5), 0 when there is none.
     pub min_elements: u64,
+    /// `max-elements` (RFC 7950 §7.7.6), 0 when there is none.
     pub max_elements: u64,
     pub ordered_by_user: bool,
 }
@@ -1255,6 +1257,8 @@ where
     }
     let mut list_attr = ListAttr::new();
     list_attr.ordered_by_user = l.ordered_by.as_ref().is_some_and(|o| o.is_user());
+    list_attr.min_elements = l.min_elements.as_ref().map_or(0, |m| m.num);
+    list_attr.max_elements = l.max_elements.as_ref().map_or(0, |m| m.num);
     e.list_attr = Some(list_attr);
     let rc = Rc::new(e);
 
@@ -1327,6 +1331,8 @@ where
     }
     let mut list_attr = ListAttr::new();
     list_attr.ordered_by_user = leaf.ordered_by.as_ref().is_some_and(|o| o.is_user());
+    list_attr.min_elements = leaf.min_elements.as_ref().map_or(0, |m| m.num);
+    list_attr.max_elements = leaf.max_elements.as_ref().map_or(0, |m| m.num);
     e.list_attr = Some(list_attr);
 
     let rc = Rc::new(e);

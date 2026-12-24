@@ -1,0 +1,34 @@
+module list-elements-sample {
+  namespace "urn:test:list-elements-sample";
+  prefix les;
+
+  grouping limited {
+    list grouped {
+      key "k";
+      max-elements 3;
+      leaf k { type string; }
+    }
+  }
+
+  container top {
+    list both {
+      key "k";
+      min-elements 1;
+      max-elements 2;
+      leaf k { type string; }
+    }
+    list neither {
+      key "k";
+      leaf k { type string; }
+    }
+    leaf-list ll-both {
+      type string;
+      min-elements 2;
+      max-elements 4;
+    }
+    leaf-list ll-neither {
+      type string;
+    }
+    uses limited;
+  }
+}
